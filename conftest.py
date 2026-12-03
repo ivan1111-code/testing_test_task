@@ -12,7 +12,7 @@ import pytest_asyncio
 API_HOST = "127.0.0.1"
 API_PORT = 8000
 API_URL = f"http://{API_HOST}:{API_PORT}/api"
-APP_MODULE = "app:app"          # app.py в корне, переменная app = FastAPI()
+APP_MODULE = "app:app"
 PROJECT_ROOT = Path(__file__).parent
 SERVER_START_TIMEOUT = 15.0
 TIMEOUT = 10.0
@@ -31,7 +31,6 @@ def _wait_for_port(host: str, port: int, timeout: float) -> None:
 
 @pytest.fixture(scope="session", autouse=True)
 def api_server():
-    """Поднимает uvicorn на время тестовой сессии и гасит после."""
     proc = subprocess.Popen(
         [
             sys.executable, "-m", "uvicorn",
